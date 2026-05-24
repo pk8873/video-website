@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Video Converter & Social Resizer</title>
+  <meta name="description" content="Upload, trim, stylize, resize, and download videos for YouTube, TikTok, Instagram, Facebook, and more using free open-source ffmpeg.">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">Open-source Flask + ffmpeg</p>
+      <h1>Video Converter, Social Resizer & Stylizer</h1>
+      <p class="lead">Upload a video, trim up to 30 minutes, export for YouTube, Shorts, Reels, TikTok, Facebook, or Instagram, then download the final MP4.</p>
+    </section>
+
+    <form class="panel" action="{{ url_for('convert') }}" method="post" enctype="multipart/form-data">
+      <label class="field">
+        <span>Video file</span>
+        <input type="file" name="video" accept="video/*" required>
+        <small>Supported: MP4, MOV, MKV, AVI, WEBM, M4V, MPEG, 3GP. Max upload: {{ max_upload }}MB.</small>
+      </label>
+
+      <div class="grid">
+        <label class="field">
+          <span>Export preset</span>
+          <select name="preset">
+            {% for key, item in presets.items() %}
+              <option value="{{ key }}">{{ item[2] }}</option>
+            {% endfor %}
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Style filter</span>
+          <select name="style">
+            {% for key, item in styles.items() %}
+              <option value="{{ key }}">{{ item[0] }}</option>
+            {% endfor %}
+          </select>
+        </label>
+      </div>
+
+      <label class="field">
+        <span>Trim length in seconds</span>
+        <input type="number" name="trim_seconds" value="60" min="1" max="{{ max_duration }}">
+        <small>Maximum length is 1,800 seconds / 30 minutes.</small>
+      </label>
+
+      <button type="submit">Convert video</button>
+    </form>
+
+    <section class="notice">
+      <h2>Important honest note</h2>
+      <p>This tool converts, resizes, trims, and stylizes video. It does not create real 3D animation from any video, and it cannot make copyrighted footage copyright-free. Only use videos you own or have permission to edit.</p>
+    </section>
+  </main>
+</body>
+</html>

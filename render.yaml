@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: flask-video-studio
+    env: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /healthz
+    disk:
+      name: video-temp-disk
+      mountPath: /app/outputs
+      sizeGB: 1
+    envVars:
+      - key: MAX_UPLOAD_MB
+        value: 1024
+      - key: FFMPEG_TIMEOUT_SEC
+        value: 3600

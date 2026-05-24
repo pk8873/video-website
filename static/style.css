@@ -1,0 +1,104 @@
+:root {
+  color-scheme: dark;
+  --bg: #101114;
+  --panel: #191b20;
+  --panel-soft: #20242b;
+  --text: #f5f7fb;
+  --muted: #b6bdc9;
+  --line: #343946;
+  --accent: #49d3a6;
+  --accent-dark: #1e9d77;
+  --danger: #ffb267;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: radial-gradient(circle at 20% 0%, #243126 0, transparent 32rem), var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+.shell {
+  width: min(960px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 56px 0;
+}
+.compact { max-width: 760px; }
+.hero { margin-bottom: 28px; }
+.eyebrow {
+  color: var(--accent);
+  text-transform: uppercase;
+  font-size: 13px;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+h1 {
+  margin: 8px 0 14px;
+  font-size: clamp(36px, 7vw, 72px);
+  line-height: 0.95;
+  letter-spacing: 0;
+}
+.lead {
+  color: var(--muted);
+  font-size: 19px;
+  line-height: 1.6;
+  max-width: 760px;
+}
+.panel, .notice {
+  background: color-mix(in srgb, var(--panel) 92%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 20px 70px rgba(0,0,0,.28);
+}
+.notice { margin-top: 20px; background: var(--panel-soft); }
+.notice h2 { margin: 0 0 8px; }
+.notice p { color: var(--muted); line-height: 1.55; margin: 0; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.field {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.field span { font-weight: 700; }
+.field small { color: var(--muted); }
+input, select {
+  width: 100%;
+  border: 1px solid var(--line);
+  background: #0f1116;
+  color: var(--text);
+  padding: 14px 16px;
+  border-radius: 8px;
+  font-size: 16px;
+}
+button, .button, .secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border: 0;
+  border-radius: 8px;
+  padding: 0 20px;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+}
+button, .button { background: var(--accent); color: #07120f; }
+button:hover, .button:hover { background: var(--accent-dark); color: white; }
+.secondary { color: var(--text); border: 1px solid var(--line); }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+video {
+  width: 100%;
+  max-height: 60vh;
+  border-radius: 8px;
+  background: #050608;
+}
+@media (max-width: 720px) {
+  .grid { grid-template-columns: 1fr; }
+  .shell { padding: 36px 0; }
+}

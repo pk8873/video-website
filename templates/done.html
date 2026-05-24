@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Video Is Ready</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="shell compact">
+    <section class="hero">
+      <p class="eyebrow">Finished</p>
+      <h1>Your video is ready</h1>
+      <p class="lead">Preview it below or download the converted MP4 file.</p>
+    </section>
+
+    <section class="panel">
+      <video controls preload="metadata" src="{{ url_for('download', filename=filename) }}"></video>
+      <div class="actions">
+        <a class="button" href="{{ url_for('download', filename=filename) }}">Download MP4</a>
+        <a class="secondary" href="{{ url_for('index') }}">Convert another video</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
